@@ -1,0 +1,41 @@
+                                  Model Variabel  Koefisien  SE_OLS   p_OLS  SE_HC3   p_HC3  SE_HAC    t_HAC   p_HAC  CI95_lo_HAC  CI95_hi_HAC
+                      M1: |R_t| ~ lnV_t    const   -7.82947 0.71127 0.00000 1.43070 0.00000 1.88315 -4.15763 0.00004    -11.52730     -4.13164
+                      M1: |R_t| ~ lnV_t      lnV    0.82535 0.06447 0.00000 0.13631 0.00000 0.17987  4.58848 0.00001      0.47214      1.17856
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t    const    2.26497 0.29111 0.00000 0.30975 0.00000 0.31756  7.13234 0.00000      1.64138      2.88856
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t     absR    0.13658 0.01306 0.00000 0.02674 0.00000 0.03214  4.24974 0.00002      0.07347      0.19968
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t   lnV_l1    0.43758 0.03611 0.00000 0.03895 0.00000 0.03964 11.03793 0.00000      0.35973      0.51542
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t   lnV_l2    0.15727 0.03962 0.00008 0.04108 0.00014 0.04156  3.78417 0.00017      0.07566      0.23888
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t   lnV_l3    0.18211 0.03566 0.00000 0.03805 0.00000 0.04014  4.53728 0.00001      0.10329      0.26092
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t      Win    0.15716 0.10825 0.14705 0.12467 0.20790 0.14346  1.09554 0.27369     -0.12454      0.43886 
+
+                                  Model   n     R2  R2_adj    F_HAC  F_HAC_p    F_OLS  F_OLS_p       AIC  HarveyCollier_p  HarveyCollier_urut_prediksi_p  Glejser_p  BP_p     DW  BG5_p  Shapiro_p  Skew_resid  ExKurt_resid  VIF_max
+                      M1: |R_t| ~ lnV_t 649 0.2021  0.2009  21.0542      0.0 163.8971      0.0 2857.2110           0.0000                         0.0102        0.0   0.0 1.0980  0.000     0.0000      4.3308       28.0024      NaN
+M3: lnV_t ~ |R_t| + lnV_lag1..3 + Win_t 647 0.6881  0.6857 357.6373      0.0 282.8074      0.0 1464.3691           0.0105                         0.6604        0.0   0.0 2.0229  0.078     0.3078     -0.0500        0.2037   3.1849 
+
+ p   n     DW  BG5_p  R2_adj  b_absR  p_HAC_absR
+ 1 645 2.3411 0.0000  0.6470  0.1309         0.0
+ 2 645 2.0732 0.0004  0.6735  0.1336         0.0
+ 3 645 2.0194 0.1031  0.6857  0.1364         0.0
+ 4 645 2.0075 0.1768  0.6892  0.1388         0.0
+ 5 645 2.0253 0.2526  0.6932  0.1395         0.0 
+
+                                Analisis   n  b_absR  CI_lo  CI_hi  p_HAC  R2_adj     DW
+                            M3 tanpa Win 647  0.1421 0.0805 0.2036 0.0000  0.6851 2.0221
+                           M3 lag 1 saja 649  0.1309 0.0802 0.1815 0.0000  0.6466 2.3437
+                              M3 lag 1–5 645  0.1395 0.0767 0.2023 0.0000  0.6932 2.0253
+                    M3 tanpa 22 Jun 2026 646  0.1489 0.0830 0.2148 0.0000  0.6862 2.0289
+                           M3 hanya 2024 234  0.2605 0.1805 0.3405 0.0000  0.4689 2.0301
+M3 hanya 2025 (Win dihapus: tanpa event) 236  0.0657 0.0066 0.1248 0.0294  0.2348 2.0490
+                           M3 hanya 2026 177  0.1318 0.0627 0.2009 0.0002  0.8112 1.9834 
+
+                                     Besaran  Nilai
+b1: perubahan lnV per +1 pp |R| (lain tetap) 0.1366
+              Volume × exp(b1) per +1 pp |R| 1.1463
+     Volume × exp(5·b1) untuk |R| = 5% vs 0% 1.9796
+           Σ koefisien lag lnV (persistensi) 0.7770
+   g: Win (Pre/Event/Post) → Volume × exp(g) 1.1702
+                         Orde lag terpilih p 3.0000
+                                 HAC maxlags 6.0000
+             R² M3 tanpa |R_t| (sampel sama) 0.6349
+   Durbin–Watson model lnV ~ |R_t| tanpa lag 0.5890 
+

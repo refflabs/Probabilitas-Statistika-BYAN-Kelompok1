@@ -1,0 +1,116 @@
+Kode                                                              Pemeriksaan                                                                                                                                                              Hasil           Status
+  S1                                                Kolom sheet BYAN_Analysis                                                                                                                                        12 kolom; hilang: tidak ada            LOLOS
+  S2                                                         Jumlah observasi                                                                                                                                                          650 baris            LOLOS
+  S3                                                                Tipe data                                                                                         Date:datetime64[us], Open:int64, Close:int64, Volume:int64, Return:float64            LOLOS
+  S4                                                           Missing values                                                                                                                                               Return=1, %ΔVolume=1            LOLOS
+  S5                                         Duplikasi record (seluruh kolom)                                                                                                                                                                  0            LOLOS
+  S6                                                        Duplikasi tanggal                                                                                                                                                                  0            LOLOS
+  S7                                                           Urutan tanggal                                                                                                                                                               True            LOLOS
+  T1                                            Tanggal jatuh di Sabtu/Minggu                                                                                                                                                                  0            LOLOS
+  T2                          Hari kerja (Senin–Jumat) yang tidak ada di data                                        68 hari kerja tidak ada; 38 cocok libur nasional; 30 satu blok tutup dengan libur nasional atau 31 Des; 0 tidak terjelaskan PERLU VERIFIKASI
+  T3                                Ada transaksi pada tanggal libur nasional                                                                                                                                                                  0            LOLOS
+  O1                                                   Harga & volume positif                                                                                                                                                      0 pelanggaran            LOLOS
+  O2                                                  High ≥ max(Open, Close)                                                                                                                                                                  0            LOLOS
+  O3                                                   Low ≤ min(Open, Close)                                                                                                                                                                  0            LOLOS
+  O4                                                               High ≥ Low                                                                                                                                                                  0            LOLOS
+  V1                                                     Volume kelipatan 100                                                                                                                                        0 baris bukan kelipatan 100 PERLU VERIFIKASI
+  V2                                                   Hari dengan Volume = 0                                                                                                                                                                  0            LOLOS
+  F1                         Return_t = (Close_t − Close_{t−1}) / Close_{t−1}                                                                                                                                            maks selisih = 1.11e-16            LOLOS
+  F2                                   %ΔVolume_t = (V_t − V_{t−1}) / V_{t−1}                                                                                                                                            maks selisih = 8.88e-16            LOLOS
+  F3                                                  |Return|_t = |Return_t|                                                                                                                             min = 0.0000; nol = 92 = Return nol 92            LOLOS
+  F4                                                  log(Volume)_t = ln(V_t)                                                                                                                     tak hingga = 0; maks |exp(lnV) − V| = 7.45e-09            LOLOS
+  E1                                Tanggal event termasuk hari bursa di data                                                                                                                                                           8 dari 8            LOLOS
+  E2                              Kolom Baris_Data_BYAN = baris tanggal event                                                                                                                                                               True            LOLOS
+  E3 Event, Event_ID, Periode_Event, Rumor_Event direkonstruksi ulang (W = 5)                                                                                                                                         0 perbedaan dari 650 baris            LOLOS
+  E4                                                  Jumlah hari per periode                                                                                                                               Normal 580, Pre 31, Event 8, Post 31            LOLOS
+  E5                  Hari yang berada dalam jendela ±W lebih dari satu event                                                                                                                          17 hari; pasangan: ['E05+E06', 'E07+E08'] PERLU VERIFIKASI
+  E6                                   Event dengan jendela Pre/Post < W hari                                                                                     E05: Pre 5, Post 0; E06: Pre 0, Post 5; E07: Pre 5, Post 2; E08: Pre 1, Post 4 PERLU VERIFIKASI
+  E7                            Konsistensi label rumor vs status klarifikasi                                                                                                                 E05: Dibantah, rumor=1; E07: Dikonfirmasi, rumor=1 PERLU VERIFIKASI
+  P1                     OHLC berada pada fraksi harga Rp25 (harga ≥ Rp5.000)                                                                                 578 baris di luar grid; semua tanggal < 2026-06-22; sejak tanggal itu 100% di grid PERLU VERIFIKASI
+  P2                                                           |Return| > 20%                                                                                                                                                2026-06-22: +23.00% PERLU VERIFIKASI
+  P4                           Estimasi faktor penyesuaian sebelum batas grid f ≈ 0.9757 (53% harga 60 hari sebelumnya kembali ke grid; median seluruh f yang dicoba 4%); Close mentah 2026-06-19 ≈ Rp10,999; Return mentah 2026-06-22 ≈ +20.01% PERLU VERIFIKASI
+  P3                                               Sumber data terdokumentasi                                                       Laporan: YahooFinance.com (harga) dan idx (keterbukaan informasi); tanggal unduh & jenis harga tidak dicatat PERLU VERIFIKASI
+  R1                    Angka kunci laporan deskriptif direproduksi dari data                                                                                                                                                   10 dari 10 cocok            LOLOS
+
+fingerprint 30b434f8603971ae01dc78052fab8c869242bdaebe97025c36c5152dd16d8e88 
+sha256 f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6
+                         Angka    Laporan  Hitung ulang  Toleransi  Cocok
+    Median |Return| Normal (%)       0.43  4.287812e-01      0.005   True
+       Median |Return| Pre (%)       1.54  1.541850e+00      0.005   True
+     Median |Return| Event (%)       3.64  3.642757e+00      0.005   True
+      Median |Return| Post (%)       1.60  1.600674e+00      0.005   True
+          Median Volume Normal   44850.00  4.485000e+04      0.500   True
+             Median Volume Pre  121900.00  1.219000e+05      0.500   True
+           Median Volume Event 1054750.00  1.054750e+06      0.500   True
+            Median Volume Post  344600.00  3.446000e+05      0.500   True
+% Return ekstrem dalam jendela      36.80  3.684211e+01      0.050   True
+% Volume ekstrem dalam jendela      45.30  4.533333e+01      0.050   True
+   Tanggal      Hari    Libur nasional (pustaka holidays)                                                           Status
+2024-02-08  Thursday            Isra Mikraj Nabi Muhammad                                       Terjelaskan libur nasional
+2024-02-09    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-02-14 Wednesday                  Hari Pemilihan Umum                                       Terjelaskan libur nasional
+2024-03-11    Monday                      Hari Suci Nyepi                                       Terjelaskan libur nasional
+2024-03-12   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-03-29    Friday                  Wafat Yesus Kristus                                       Terjelaskan libur nasional
+2024-04-08    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-04-09   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-04-10 Wednesday                 Hari Raya Idul Fitri                                       Terjelaskan libur nasional
+2024-04-11  Thursday Hari kedua dari Hari Raya Idul Fitri                                       Terjelaskan libur nasional
+2024-04-12    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-04-15    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-05-01 Wednesday             Hari Buruh Internasional                                       Terjelaskan libur nasional
+2024-05-09  Thursday               Kenaikan Yesus Kristus                                       Terjelaskan libur nasional
+2024-05-10    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-05-23  Thursday                     Hari Raya Waisak                                       Terjelaskan libur nasional
+2024-05-24    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-06-17    Monday                  Hari Raya Idul Adha                                       Terjelaskan libur nasional
+2024-06-18   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-09-16    Monday                 Maulid Nabi Muhammad                                       Terjelaskan libur nasional
+2024-11-27 Wednesday         Hari Pemilihan Kepala Daerah                                       Terjelaskan libur nasional
+2024-12-25 Wednesday                      Hari Raya Natal                                       Terjelaskan libur nasional
+2024-12-26  Thursday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2024-12-31   Tuesday                                                        31 Desember (lazimnya bursa libur akhir tahun)
+2025-01-01 Wednesday                    Tahun Baru Masehi                                       Terjelaskan libur nasional
+2025-01-27    Monday            Isra Mikraj Nabi Muhammad                                       Terjelaskan libur nasional
+2025-01-28   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-01-29 Wednesday                     Tahun Baru Imlek                                       Terjelaskan libur nasional
+2025-03-28    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-03-31    Monday                 Hari Raya Idul Fitri                                       Terjelaskan libur nasional
+2025-04-01   Tuesday Hari kedua dari Hari Raya Idul Fitri                                       Terjelaskan libur nasional
+2025-04-02 Wednesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-04-03  Thursday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-04-04    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-04-07    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-04-18    Friday                  Wafat Yesus Kristus                                       Terjelaskan libur nasional
+2025-05-01  Thursday             Hari Buruh Internasional                                       Terjelaskan libur nasional
+2025-05-12    Monday                     Hari Raya Waisak                                       Terjelaskan libur nasional
+2025-05-13   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-05-29  Thursday               Kenaikan Yesus Kristus                                       Terjelaskan libur nasional
+2025-05-30    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-06-06    Friday                  Hari Raya Idul Adha                                       Terjelaskan libur nasional
+2025-06-09    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-06-27    Friday                     Tahun Baru Islam                                       Terjelaskan libur nasional
+2025-08-18    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-09-05    Friday                 Maulid Nabi Muhammad                                       Terjelaskan libur nasional
+2025-12-25  Thursday                      Hari Raya Natal                                       Terjelaskan libur nasional
+2025-12-26    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2025-12-31 Wednesday                                                        31 Desember (lazimnya bursa libur akhir tahun)
+2026-01-01  Thursday                    Tahun Baru Masehi                                       Terjelaskan libur nasional
+2026-01-16    Friday            Isra Mikraj Nabi Muhammad                                       Terjelaskan libur nasional
+2026-02-16    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-02-17   Tuesday                     Tahun Baru Imlek                                       Terjelaskan libur nasional
+2026-03-18 Wednesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-03-19  Thursday                      Hari Suci Nyepi                                       Terjelaskan libur nasional
+2026-03-20    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-03-23    Monday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-03-24   Tuesday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-04-03    Friday                  Wafat Yesus Kristus                                       Terjelaskan libur nasional
+2026-05-01    Friday             Hari Buruh Internasional                                       Terjelaskan libur nasional
+2026-05-14  Thursday               Kenaikan Yesus Kristus                                       Terjelaskan libur nasional
+2026-05-15    Friday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-05-27 Wednesday                  Hari Raya Idul Adha                                       Terjelaskan libur nasional
+2026-05-28  Thursday                                      Satu blok tutup dengan libur nasional (kemungkinan cuti bersama)
+2026-06-01    Monday                 Hari Lahir Pancasila                                       Terjelaskan libur nasional
+2026-06-16   Tuesday                     Tahun Baru Islam                                       Terjelaskan libur nasional
+2026-08-17    Monday  Hari Kemerdekaan Republik Indonesia                                       Terjelaskan libur nasional
+2026-08-25   Tuesday                 Maulid Nabi Muhammad                                       Terjelaskan libur nasional

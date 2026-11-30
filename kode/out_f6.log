@@ -1,0 +1,70 @@
+﻿   Seri  ADF_p    ACF1    ACF5
+    lnV 0.1670  0.6525  0.5470
+  Close 0.9495  0.9814  0.9281
+  Δ lnV 0.0000 -0.4108 -0.0241
+Δ Close 0.0000 -0.1501 -0.0502
+                                                    Uji        p
+  Kruskal–Wallis ln V menurut hari dalam minggu (train) 0.634747
+Kruskal–Wallis Return menurut hari dalam minggu (train) 0.150998
+                        Ljung–Box Return lag 10 (train) 0.048052
+Target Split Model  n_train  n_test      MAE     RMSE   MASE       ME  MAPE_%  LB10_p_error  LB10_p_residual_train Kategori_MASE Kategori_MAPE
+   lnV 80/20 Naive      520     130   0.7279   0.9682 1.0569   0.0199     NaN        0.5569                 0.0000  Tidak akurat              
+   lnV 80/20   SES      520     130   0.8248   1.1428 1.1975   0.1113     NaN        0.0000                 0.0341  Tidak akurat              
+   lnV 80/20 ARIMA      520     130   0.8210   1.1117 1.1920   0.1493     NaN        0.0000                 0.4956  Tidak akurat              
+   lnV 70/30 Naive      455     195   0.7502   0.9850 1.1138   0.0105     NaN        0.0124                 0.0000  Tidak akurat              
+   lnV 70/30   SES      455     195   0.7937   1.0658 1.1784   0.0942     NaN        0.0000                 0.0304  Tidak akurat              
+   lnV 70/30 ARIMA      455     195   0.7822   1.0359 1.1612   0.1125     NaN        0.0000                 0.4044  Tidak akurat              
+ Close 80/20 Naive      520     130 328.6462 598.8343 2.3361 -10.0154  2.6751        0.8432                 0.0036  Tidak akurat Sangat akurat
+ Close 80/20   SES      520     130 331.8602 610.6955 2.3589 -10.9398  2.7110        0.3939                 0.1147  Tidak akurat Sangat akurat
+ Close 80/20  Holt      520     130 329.2061 611.0243 2.3401   2.6357  2.6879        0.3796                 0.1132  Tidak akurat Sangat akurat
+ Close 80/20 ARIMA      520     130 331.9356 611.0328 2.3595 -10.9569  2.7119        0.3824                 0.1113  Tidak akurat Sangat akurat
+ Close 70/30 Naive      455     195 285.7590 518.5973 2.1617 -27.3179  2.2393        0.6253                 0.0000  Tidak akurat Sangat akurat
+ Close 70/30   SES      455     195 297.3894 543.1584 2.2497 -35.6828  2.3343        0.0079                 0.0350  Tidak akurat Sangat akurat
+ Close 70/30  Holt      455     195 295.9460 543.0151 2.2388 -30.4563  2.3222        0.0076                 0.0345  Tidak akurat Sangat akurat
+ Close 70/30 ARIMA      455     195 347.5104 595.7731 2.6288 -30.0105  2.7515        0.0000                 0.3569  Tidak akurat Sangat akurat
+Target                                                                   Model  MAE_train  MASE_train
+   lnV                                                                   Naive     0.6887      1.0000
+   lnV                                                                   ARIMA     0.5758      0.8360
+   lnV                                                                     SES     0.5844      0.8485
+   lnV SD perubahan harian: train (kolom MAE_train) vs test (kolom MASE_train)     0.9005      0.9680
+ Close                                                                   Naive   140.6821      1.0000
+ Close                                                                   ARIMA   142.5614      1.0134
+ Close                                                                     SES   142.9538      1.0161
+ Close SD perubahan harian: train (kolom MAE_train) vs test (kolom MASE_train)   297.1257    598.7506
+lnV {
+ "SES": {
+  "alpha": "0.21728466216787407",
+  "l0": "11.169334548912582",
+  "LB10_train_p": "0.03410116436613135"
+ },
+ "ARIMA": {
+  "order": "(1, 1, 1)",
+  "aic": "1169.689564617341",
+  "params": "{'ar.L1': np.float64(0.18486), 'ma.L1': np.float64(-0.86032), 'sigma2': np.float64(0.55007)}",
+  "LB10_train_p": "0.49561324607335233",
+  "PI95_cakupan_test": "0.9076923076923077",
+  "grid_top5": "[(np.float64(1169.7), 1, 1), (np.float64(1170.5), 0, 2), (np.float64(1171.3), 1, 2), (np.float64(1171.4), 2, 1), (np.float64(1171.9), 0, 3)]"
+ }
+}
+Close {
+ "SES": {
+  "alpha": "0.846469087767457",
+  "l0": "18935.949291588706",
+  "LB10_train_p": "0.11466878347317468"
+ },
+ "Holt": {
+  "alpha": "0.8428898532655977",
+  "beta": "0.0",
+  "l0": "18816.787268140673",
+  "b0": "-11.46057987620706",
+  "LB10_train_p": "0.11324979755089974"
+ },
+ "ARIMA": {
+  "order": "(0, 1, 1)",
+  "aic": "7375.1259036943775",
+  "params": "{'ma.L1': np.float64(-0.1564), 'sigma2': np.float64(86608.92327)}",
+  "LB10_train_p": "0.11128548761204587",
+  "PI95_cakupan_test": "0.8307692307692308",
+  "grid_top5": "[(np.float64(7375.1), 0, 1), (np.float64(7375.5), 1, 0), (np.float64(7377.1), 1, 1), (np.float64(7377.1), 2, 0), (np.float64(7377.2), 0, 2)]"
+ }
+}

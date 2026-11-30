@@ -1,0 +1,106 @@
+ Fase     Lokasi_laporan                                                   Besaran  Angka_laporan  Hitung_ulang           Status                                                      Catatan
+    1           F1 §4 S2                                              Jumlah baris       650.0000  6.500000e+02 Verified correct                                                             
+    1           F1 §4 S4                                            Missing Return         1.0000  1.000000e+00 Verified correct                                                             
+    1           F1 §4 F1                        Maks |Return Excel − hitung ulang|         0.0000  1.110223e-16 Verified correct                                                             
+    1        F1 §4 O2–O4                                          Pelanggaran OHLC         0.0000  0.000000e+00 Verified correct                                                             
+    1           F1 §4 E3                                  Perbedaan label vs Excel         0.0000  0.000000e+00 Verified correct                                                             
+    1           F1 §4 E4                                                  n Normal       580.0000  5.800000e+02 Verified correct                                                             
+    1           F1 §4 E4                                                     n Pre        31.0000  3.100000e+01 Verified correct                                                             
+    1           F1 §4 E4                                                   n Event         8.0000  8.000000e+00 Verified correct                                                             
+    1           F1 §4 E4                                                    n Post        31.0000  3.100000e+01 Verified correct                                                             
+    1           F1 §4 E5                                     Hari dalam >1 jendela        17.0000  1.700000e+01 Verified correct                                                             
+    1           F1 §4 P1                                   Baris di luar grid Rp25       578.0000  5.780000e+02 Verified correct                                                             
+    1           F1 §4 P1        Baris terakhir di luar grid = 19 Jun 2026 (indeks)       577.0000  5.770000e+02 Verified correct                                                             
+    1           F1 §4 V1                                Volume bukan kelipatan 100         0.0000  0.000000e+00 Verified correct                                                             
+    1           F1 §4 T2                                         Hari kerja hilang        68.0000  6.800000e+01 Verified correct                                                             
+    1           F1 §4 P4                                      Faktor penyesuaian f         0.9757  9.757000e-01 Verified correct                                                             
+    1          Tabel 4.1                             Return mentah 22 Jun 2026 (%)        20.0100  2.000783e+01 Verified correct                                                             
+    1      Tabel 4.1/4.2                               Return data 22 Jun 2026 (%)        23.0000  2.299665e+01 Verified correct                                                             
+    1          Tabel 4.1                             Close mentah 19 Jun 2026 (Rp)     10999.0000  1.099928e+04 Verified correct                                                             
+    3          Tabel 4.2                                                  n Return       649.0000  6.490000e+02 Verified correct                                                             
+    3          Tabel 4.2                                      Rata-rata Return (%)        -0.0400 -3.964032e-02 Verified correct                                                             
+    3          Tabel 4.2                                         Median Return (%)         0.0000  0.000000e+00 Verified correct                                                             
+    3          Tabel 4.2                                 Simpangan baku Return (%)         2.7300  2.725656e+00 Verified correct                                                             
+    3          Tabel 4.2                                             Q1 Return (%)        -0.6600 -6.572568e-01 Verified correct                                                             
+    3          Tabel 4.2                                             Q3 Return (%)         0.2900  2.926472e-01 Verified correct                                                             
+    3          Tabel 4.2                                            IQR Return (%)         0.9500  9.499040e-01 Verified correct                                                             
+    3          Tabel 4.2                                        Minimum Return (%)       -14.8800 -1.487501e+01 Verified correct                                                             
+    3          Tabel 4.2                                       Maksimum Return (%)        23.0000  2.299665e+01 Verified correct                                                             
+    3          Tabel 4.2                                       Pagar bawah IQR (%)        -2.0800 -2.082113e+00 Verified correct                                                             
+    3          Tabel 4.2                                        Pagar atas IQR (%)         1.7200  1.717503e+00 Verified correct                                                             
+    3          Tabel 4.2                                         Calon outlier IQR        95.0000  9.500000e+01 Verified correct                                                             
+    3          Tabel 4.2                                 Skewness (sampel, pandas)         2.7800  2.784727e+00 Verified correct                                                             
+    3          Tabel 4.2                                Excess kurtosis terkoreksi        27.6600  2.765669e+01 Verified correct                                                             
+    3          Tabel 4.2                                           Skewness Bowley        -0.3800 -3.838383e-01 Verified correct                                                             
+    3          Tabel 4.2                                 Skewness tanpa 5 terbesar        -0.6900 -6.884125e-01 Verified correct                                                             
+    3          Tabel 4.2                            Skewness tanpa 22 Jun (sampel)         2.2400  2.244997e+00 Verified correct                                                             
+    3          Tabel 4.2                              Excess kurtosis tanpa 22 Jun        25.7800  2.577941e+01 Verified correct                                                             
+    3          Tabel 4.2                                           Hari Return = 0        92.0000  9.200000e+01 Verified correct                                                             
+    5          Tabel 4.3                                                      n M3       647.0000  6.470000e+02 Verified correct                                                             
+    5          Tabel 4.3                                                     R² M3         0.6880  6.880834e-01 Verified correct                                                             
+    5          Tabel 4.3                                            Adjusted R² M3         0.6860  6.856504e-01 Verified correct                                                             
+    5          Tabel 4.4                                              β0 Konstanta         2.2650  2.264966e+00 Verified correct                                                             
+    5          Tabel 4.4                                                    β1 |R|         0.1370  1.365770e-01 Verified correct                                                             
+    5          Tabel 4.4                                               φ1 lnV(t-1)         0.4380  4.375779e-01 Verified correct                                                             
+    5          Tabel 4.4                                               φ2 lnV(t-2)         0.1570  1.572685e-01 Verified correct                                                             
+    5          Tabel 4.4                                               φ3 lnV(t-3)         0.1820  1.821063e-01 Verified correct                                                             
+    5          Tabel 4.4                                                     γ Win         0.1570  1.571611e-01 Verified correct                                                             
+    5          Tabel 4.4                                          SE HC3 Konstanta         0.3100  3.097479e-01 Verified correct                                                             
+    5          Tabel 4.4                                                SE HC3 |R|         0.0270  2.674398e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HC3 lnV_l1         0.0390  3.895178e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HC3 lnV_l2         0.0410  4.108474e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HC3 lnV_l3         0.0380  3.805309e-02 Verified correct                                                             
+    5          Tabel 4.4                                                SE HC3 Win         0.1250  1.246677e-01 Verified correct                                                             
+    5          Tabel 4.4                                          SE HAC Konstanta         0.3180  3.175628e-01 Verified correct                                                             
+    5          Tabel 4.4                                                SE HAC |R|         0.0320  3.213773e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HAC lnV_l1         0.0400  3.964313e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HAC lnV_l2         0.0420  4.155961e-02 Verified correct                                                             
+    5          Tabel 4.4                                             SE HAC lnV_l3         0.0400  4.013554e-02 Verified correct                                                             
+    5          Tabel 4.4                                                SE HAC Win         0.1430  1.434559e-01 Verified correct                                                             
+    5         Subbab 4.3                                              R² tanpa |R|         0.6350  6.348749e-01 Verified correct                                                             
+    5       Subbab 4.3.1                              DW model lnV ~ |R| tanpa lag         0.5900  5.890160e-01 Verified correct                                                             
+    5          Tabel 4.3                                                  F OLS M3       282.8000  2.828074e+02 Verified correct                                                             
+    5          Tabel 4.3                                                     DW M3         2.0200  2.022864e+00 Verified correct                                                             
+    5          Tabel 4.3                                     Shapiro p residual M3         0.3080  3.078231e-01 Verified correct                                                             
+    5          Tabel 4.3                             Glejser p M3 < 0,001 (1 = ya)         1.0000  1.000000e+00 Verified correct                                                             
+    5          Tabel 4.3                                                  F HAC M3       357.6000  3.576373e+02 Verified correct                                                             
+    5          Tabel 4.3                     Harvey–Collier urut waktu p M3 (kode)         0.0100  1.046324e-02 Verified correct                                                             
+    5          Tabel 4.3                  Harvey–Collier urut prediksi p M3 (kode)         0.6600  6.604061e-01 Verified correct                                                             
+    5          Tabel 4.3                                           BG5 p M3 (kode)         0.0780  7.801169e-02 Verified correct                                                             
+    5          Tabel 4.3                                        VIF maks M3 (kode)         3.1800  3.184879e+00 Verified correct                                                             
+    5       Subbab 4.3.2                                                      e^β1         1.1460  1.146343e+00 Verified correct                                                             
+    5       Subbab 4.3.2                                                        Σφ         0.7770  7.769526e-01 Verified correct                                                             
+    6          Tabel 4.6                                             MAE Naive lnV         0.7280  7.279283e-01 Verified correct                                                             
+    6          Tabel 4.6                                            MASE Naive lnV         1.0570  1.056907e+00 Verified correct                                                             
+    6          Tabel 4.6                                           MAE Naive Close       328.6000  3.286462e+02 Verified correct                                                             
+    6          Tabel 4.6                                        MAPE Naive Close %         2.6800  2.675061e+00 Verified correct                                                             
+    6          Tabel 4.6          Aktual pada sheet prediksi = data (maks selisih)         0.0000  5.329071e-15 Verified correct                                                             
+    6          Tabel 4.6                             MAE ARIMA lnV (dari prediksi)         0.8210  8.209793e-01 Verified correct                                                             
+    6          Tabel 4.6                                            MASE ARIMA lnV         1.1920  1.192011e+00 Verified correct                                                             
+    6         Gambar 4.5                 Kolom PI 95% ARIMA tersedia (lnV & Close)         1.0000  1.000000e+00 Verified correct                                                             
+    6       Subbab 4.4.2                           SD perubahan harian Close train       297.1000  2.971257e+02 Verified correct                       SD populasi (ddof=0), sama dengan kode
+    6       Subbab 4.4.2                            SD perubahan harian Close test       598.8000  5.987506e+02 Verified correct                       SD populasi (ddof=0), sama dengan kode
+    6          Tabel 4.6               Maks |prediksi ARIMA manual − kode| di test         0.0000  2.886175e-05 Verified correct Rekursi manual dengan inisialisasi nol; selisih awal meluruh
+    6          Tabel 4.6                          Maks |SES manual − kode| di test         0.0000  5.329071e-15 Verified correct                                                             
+    0 Semua fase Jalur B Jumlah fase Jalur B yang memakai file dengan SHA-256 sama         4.0000  4.000000e+00 Verified correct                                                             
+    8       Teks laporan                            Sisa istilah/angka lama: 'NIG'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                 Sisa istilah/angka lama: 'Normal-Inverse'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                        Sisa istilah/angka lama: 'Diebold'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan               Sisa istilah/angka lama: 'Anderson–Darling'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                           Sisa istilah/angka lama: 'KPSS'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                       Sisa istilah/angka lama: 'uji runs'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                         Sisa istilah/angka lama: 'Jarque'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                          Sisa istilah/angka lama: 'RESET'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                     Sisa istilah/angka lama: 'jarak Cook'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                 Sisa istilah/angka lama: 'regresi median'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan                   Sisa istilah/angka lama: 'bobot Akaike'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan              Sisa istilah/angka lama: 'random walk (RQ6)'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan     Sisa istilah/angka lama: 'Return pada data ≈ +20,01%'         0.0000  0.000000e+00 Verified correct                                                             
+    8       Teks laporan         Angka/istilah revisi Jalur B tercantum: '+23,00%'         1.0000  1.000000e+00 Verified correct                                                             
+    8       Teks laporan           Angka/istilah revisi Jalur B tercantum: '0,686'         1.0000  1.000000e+00 Verified correct                                                             
+    8       Teks laporan           Angka/istilah revisi Jalur B tercantum: '357,6'         1.0000  1.000000e+00 Verified correct                                                             
+    8       Teks laporan    Angka/istilah revisi Jalur B tercantum: 'Tidak akurat'         1.0000  1.000000e+00 Verified correct                                                             
+    8       Teks laporan             Angka/istilah revisi Jalur B tercantum: 'HC3'         1.0000  1.000000e+00 Verified correct                                                             
+
+Ringkasan: {'Verified correct': 102} 
+SHA: f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6 {'f1': 'f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6', 'f3': 'f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6', 'f5': 'f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6', 'f6': 'f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6'}

@@ -1,0 +1,29 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                    lnV   R-squared:                       0.688
+Model:                            OLS   Adj. R-squared:                  0.686
+Method:                 Least Squares   F-statistic:                     357.6
+Date:                Sun, 29 Nov 2026   Prob (F-statistic):          9.92e-183
+Time:                        14:29:14   Log-Likelihood:                -726.18
+No. Observations:                 647   AIC:                             1464.
+Df Residuals:                     641   BIC:                             1491.
+Df Model:                           5                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.2650      0.318      7.132      0.000       1.641       2.889
+absR           0.1366      0.032      4.250      0.000       0.073       0.200
+lnV_l1         0.4376      0.040     11.038      0.000       0.360       0.515
+lnV_l2         0.1573      0.042      3.784      0.000       0.076       0.239
+lnV_l3         0.1821      0.040      4.537      0.000       0.103       0.261
+Win            0.1572      0.143      1.096      0.274      -0.125       0.439
+==============================================================================
+Omnibus:                        1.423   Durbin-Watson:                   2.023
+Prob(Omnibus):                  0.491   Jarque-Bera (JB):                1.271
+Skew:                          -0.050   Prob(JB):                        0.530
+Kurtosis:                       3.193   Cond. No.                         192.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 6 lags and without small sample correction

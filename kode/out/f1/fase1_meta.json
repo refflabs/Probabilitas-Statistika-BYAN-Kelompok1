@@ -1,0 +1,20 @@
+{
+  "file": "3TIC_01_DataHistoris_EventRumorBYAN.xlsx",
+  "sha256": "f30dcc61682809c8b11f6b6fb4924ecd00930d7849096a9ec94747d91c444cf6",
+  "baris": 650,
+  "W": 5,
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "holidays": "0.109",
+  "rumus_excel": {
+    "Return": "=(E3-E2)/E2",
+    "%ΔVolume": "=(F3-F2)/F2",
+    "Event": "=IF(COUNTIF(Event_Rumor!$B$2:$B$9,A3)>0,1,0)",
+    "Event_ID": "=IF(AND(ROW()-(SUMPRODUCT(MAX((Event_Rumor!$G$2:$G$9<=ROW())*(Event_Rumor!$G$2:$G$9+100000)))-100000)<=Parameter!$B$2,ROW()-(SUMPRODUCT(MAX((Event_Rumor!$G$2:$G$9<=ROW())*(Event_Rumor!$G$2:$G$9+100000)))-100000)<=SUMPRODUCT(MIN(Event_Rumor!$G$2:$G$9+(Event_Rumor!$G$2:$G$9<ROW())*100000))-ROW()),INDEX(Event_Rumor!$A$2:$A$9,MATCH((SUMPRODUCT(MAX((Event_Rumor!$G$2:$G$9<=ROW())*(Event_Rumor!$G$2:$G$9+100000)))-100000),Event_Rumor!$G$2:$G$9,0)),IF(SUMPRODUCT(MIN(Event_Rumor!$G$2:$G$9+(Event_Rumor!$G$2:$G$9<ROW())*100000))-ROW()<=Parameter!$B$2,INDEX(Event_Rumor!$A$2:$A$9,MATCH(SUMPRODUCT(MIN(Event_Rumor!$G$2:$G$9+(Event_Rumor!$G$2:$G$9<ROW())*100000)),Event_Rumor!$G$2:$G$9,0)),\"-\"))",
+    "Periode_Event": "=IF(I3=1,\"Event\",IF(J3=\"-\",\"Normal\",IF(INDEX(Event_Rumor!$G$2:$G$9,MATCH(J3,Event_Rumor!$A$2:$A$9,0))>ROW(),\"Pre\",\"Post\")))",
+    "Rumor_Event": "=IF(J3=\"-\",\"-\",INDEX(Event_Rumor!$E$2:$E$9,MATCH(J3,Event_Rumor!$A$2:$A$9,0)))"
+  },
+  "fingerprint_audit": "30b434f8603971ae01dc78052fab8c869242bdaebe97025c36c5152dd16d8e88"
+}
